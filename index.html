@@ -941,5 +941,20 @@ $\lim\dfrac{\log_2 n}{n}=\lim\dfrac{1/(n\ln2)}{1}=0$ با هوپیتال.
 پایان جزوه. این جزوه برای مرور مفاهیم و تمرین‌های اصلی ریاضیات دبیرستان تا ریاضیات مورد نیاز مقطع کارشناسی ارشد کامپیوتر تنظیم شده است.
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    throwOnError: false
+  });
+});
+</script>
 </body>
 </html>
