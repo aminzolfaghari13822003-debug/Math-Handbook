@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مرجع جامع ریاضیات مهندسی کامپیوتر و هوش مصنوعی</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+<style>
+@page {
+  size: A4;
+  margin: 24mm 20mm 22mm 20mm;
+  @top-center { content: string(chapter); font-family: 'Vazirmatn', sans-serif; font-size: 9pt; color: #6b7280; }
+  @bottom-center { content: counter(page); font-family: 'Vazirmatn', sans-serif; font-size: 9pt; color: #6b7280; }
+}
+@page :first { @top-center { content: none; } @bottom-center { content: none; } }
+
+html { direction: rtl; }
+body {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  font-size: 11.5pt;
+  line-height: 2;
+  color: #1f2937;
+  text-align: justify;
+  margin: 0;
+}
+p { margin: 6px 0; }
+b { color: #0f2d52; }
+
+h2 {
+  string-set: chapter content();
+  font-size: 20pt;
+  color: #0f2d52;
+  border-bottom: 2px solid #0f2d52;
+  padding-bottom: 6px;
+  margin: 0 0 14px;
+  break-before: page;
+  break-after: avoid;
+}
+h3 {
+  font-size: 14pt;
+  color: #0f2d52;
+  margin: 24px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #cbd5e1;
+  break-after: avoid;
+}
+h4 { font-size: 12pt; color: #374151; margin: 14px 0 2px; break-after: avoid; }
+.ch-meta { font-size: 10.5pt; color: #4b5563; margin-top: -6px; }
+
+.cover { height: 240mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover .kicker { font-size: 12pt; color: #6b7280; letter-spacing: 0; }
+.cover h1 { font-size: 30pt; color: #0f2d52; margin: 14px 0; line-height: 1.6; }
+.cover .sub { font-size: 13pt; color: #374151; }
+.cover .rule { width: 80mm; height: 3px; background: #0f2d52; margin: 26px auto; }
+
+.contents { break-after: page; }
+.contents h2 { break-before: auto; }
+.contents ol { padding-inline-start: 22px; }
+.contents li { margin: 3px 0; }
+.contents .status { font-size: 10pt; color: #6b7280; }
+
+.katex-display { margin: 0.7em 0; overflow-x: auto; overflow-y: hidden; }
+.katex { font-size: 1.05em; }
+
+.box {
+  border-inline-start: 4px solid #94a3b8;
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin: 12px 0;
+  background: #fafbfc;
+  break-inside: avoid;
+}
+.box > .bt { display: block; font-weight: 700; font-size: 11pt; margin-bottom: 2px; }
+.teach { border-color: #0f2d52; }
+.def { border-color: #1d4ed8; background: #f5f8ff; }
+.def > .bt { color: #1d4ed8; }
+.thm { border-color: #6d28d9; background: #f7f4ff; }
+.thm > .bt { color: #6d28d9; }
+.proof { border-color: #4b5563; }
+.proof > .bt { color: #374151; }
+.ex { border-color: #15803d; background: #f3faf5; }
+.ex > .bt { color: #15803d; }
+.note { border-color: #b45309; background: #fffaf0; }
+.note > .bt { color: #b45309; }
+.cs { border-color: #0e7490; background: #f0fbfd; }
+.cs > .bt { color: #0e7490; }
+.prob { border-color: #c2410c; background: #fff7f2; }
+.prob > .bt { color: #c2410c; }
+.sol { border-color: #64748b; background: #f8fafc; }
+.sol > .bt { color: #334155; }
+
+pre {
+  direction: ltr;
+  text-align: left;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10.5pt; break-inside: avoid; }
+th, td { border: 1px solid #cbd5e1; padding: 4px 8px; text-align: center; }
+th { background: #eef2f7; color: #0f2d52; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.formula-sheet li { margin: 2px 0; }
+</style>
+</head>
+<body>

@@ -1,0 +1,619 @@
+<section class="chapter" id="ch01">
+<h2>فصل ۱: منطق، مجموعه‌ها و روش‌های اثبات</h2>
+<p class="ch-meta"><b>پیش‌نیاز:</b> ریاضیات دبیرستان. <b>اهمیت:</b> این فصل زبان همه‌ی فصل‌های بعدی است؛ به‌ویژه برای الگوریتم‌ها، اثبات درستی برنامه‌ها و نظریه احتمال.</p>
+
+<h3>۱.۱ گزاره‌ها و عملگرهای منطقی</h3>
+<div class="box teach"><span class="bt">تدریس و آموزش</span>
+<p>ریاضیات با جمله‌هایی سروکار دارد که «درست» یا «نادرست» بودن آن‌ها روشن است. به این جمله‌های خبری <b>گزاره</b> می‌گوییم.</p>
+<p>«۲ عددی اول است» یک گزاره‌ی درست است. «۴ عددی اول است» گزاره‌ی نادرست است. اما «x بزرگ است» گزاره نیست، زیرا تا مقدار x معلوم نشود نمی‌توان گفت درست است یا نادرست. جمله‌ی پرسشی و جمله‌ی امری هم گزاره نیستند.</p>
+<p>گزاره‌ها را با حروف $p,q,r,\dots$ نشان می‌دهیم و با عملگرهای منطقی ترکیب می‌کنیم. ارزش هر گزاره یکی از دو مقدار $T$ (درست) یا $F$ (نادرست) است.</p>
+</div>
+
+<div class="box def"><span class="bt">تعریف ۱.۱ (عملگرهای منطقی پایه)</span>
+برای گزاره‌های $p$ و $q$:
+<ul>
+<li><b>نقیض:</b> $\neg p$ وقتی درست است که $p$ نادرست باشد.</li>
+<li><b>عطف (و):</b> $p\wedge q$ وقتی درست است که هر دو درست باشند.</li>
+<li><b>فصل (یا):</b> $p\vee q$ وقتی درست است که دست‌کم یکی درست باشد. این «یا» شامل است؛ یعنی هر دو درست هم قبول است.</li>
+<li><b>شرطی:</b> $p\to q$ فقط وقتی نادرست است که $p$ درست و $q$ نادرست باشد.</li>
+<li><b>دوشرطی:</b> $p\leftrightarrow q$ وقتی درست است که $p$ و $q$ ارزش یکسان داشته باشند.</li>
+</ul>
+</div>
+
+<p>جدول ارزش هر عملگر، تمام حالت‌های ممکن را فهرست می‌کند:</p>
+<table>
+<tr><th>$p$</th><th>$q$</th><th>$\neg p$</th><th>$p\wedge q$</th><th>$p\vee q$</th><th>$p\to q$</th><th>$p\leftrightarrow q$</th></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+</table>
+
+<div class="box note"><span class="bt">نکته مهم</span>
+شرطی $p\to q$ در زبان روزمره گاهی معنای «علت و معلول» دارد، اما در منطق فقط به ارزش‌ها وابسته است. وقتی $p$ نادرست باشد، $p\to q$ همیشه درست است. مثلاً «اگر $1=2$ آنگاه $0=5$» از نظر منطقی درست است. این نکته در اثبات‌ها بسیار مهم است.
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۱</span>
+فرض کنید $p$: «۲+۲=۴» (درست) و $q$: «۳ عددی زوج است» (نادرست). ارزش گزاره‌های $\neg q\wedge p$، $p\to q$ و $q\to p$ را تعیین کنید.
+<br><b>حل:</b>
+<ol>
+<li>$\neg q$ درست است، زیرا $q$ نادرست است.</li>
+<li>$\neg q\wedge p$: هر دو جزء درست‌اند، پس حاصل $T$ است.</li>
+<li>$p\to q$: $p$ درست و $q$ نادرست است، پس حاصل $F$ است.</li>
+<li>$q\to p$: مقدم $q$ نادرست است، پس شرطی درست است: حاصل $T$.</li>
+</ol>
+</div>
+
+<h3>۱.۲ هم‌ارزی منطقی و قوانین</h3>
+<div class="box def"><span class="bt">تعریف ۱.۲</span>
+دو گزاره‌ی مرکب $A$ و $B$ <b>هم‌ارزند</b> و می‌نویسیم $A\equiv B$، اگر جدول ارزش‌هایشان یکسان باشد؛ یعنی در هر تخصیص ارزش به متغیرها، $A$ و $B$ ارزش یکسان داشته باشند.
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۱ (قوانین دمورگان)</span>
+$$\neg(p\wedge q)\equiv\neg p\vee\neg q,\qquad \neg(p\vee q)\equiv\neg p\wedge\neg q$$
+<div class="box proof"><span class="bt">اثبات (با جدول ارزش)</span>
+<table>
+<tr><th>$p$</th><th>$q$</th><th>$p\wedge q$</th><th>$\neg(p\wedge q)$</th><th>$\neg p$</th><th>$\neg q$</th><th>$\neg p\vee\neg q$</th></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+</table>
+ستون‌های $\neg(p\wedge q)$ و $\neg p\vee\neg q$ در همه‌ی سطرها یکسان‌اند؛ پس هم‌ارزند. قانون دوم به همین صورت، یا با جایگذاری $\neg p$ و $\neg q$ به جای $p$ و $q$ در قانون اول، ثابت می‌شود.
+</div>
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۲ (بازنویسی شرطی)</span>
+$$p\to q\equiv\neg p\vee q$$
+<div class="box proof"><span class="bt">اثبات</span>
+ستون $p\to q$ از جدول تعریف برابر است با $T,F,T,T$. ستون $\neg p\vee q$ برای چهار حالت $(T,T)$، $(T,F)$، $(F,T)$ و $(F,F)$ به ترتیب $T,F,T,T$ است. دو ستون یکسان‌اند.
+</div>
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۳ (شرط عکس نقیض)</span>
+$$p\to q\equiv\neg q\to\neg p$$
+<div class="box proof"><span class="bt">اثبات</span>
+با قضیه ۱.۲ و قانون حذف نقیض مضاعف ($\neg\neg q\equiv q$) و جابه‌جایی $\vee$:
+$$\neg q\to\neg p\equiv\neg(\neg q)\vee\neg p\equiv q\vee\neg p\equiv\neg p\vee q\equiv p\to q.$$
+</div>
+</div>
+
+<div class="box def"><span class="bt">قوانین هم‌ارزی پایه</span>
+برای گزاره‌های دلخواه $p,q,r$:
+<ul>
+<li>جابه‌جایی: $p\wedge q\equiv q\wedge p$, $p\vee q\equiv q\vee p$</li>
+<li>شرکت‌پذیری: $(p\wedge q)\wedge r\equiv p\wedge(q\wedge r)$ و مشابه برای $\vee$</li>
+<li>توزیع‌پذیری: $p\wedge(q\vee r)\equiv(p\wedge q)\vee(p\wedge r)$ و $p\vee(q\wedge r)\equiv(p\vee q)\wedge(p\vee r)$</li>
+<li>حذف نقیض مضاعف: $\neg\neg p\equiv p$</li>
+<li>هم‌توان‌بودن: $p\wedge p\equiv p$, $p\vee p\equiv p$</li>
+<li>همانی و سلطه: $p\wedge T\equiv p$, $p\vee F\equiv p$, $p\vee T\equiv T$, $p\wedge F\equiv F$</li>
+<li>متمم: $p\vee\neg p\equiv T$, $p\wedge\neg p\equiv F$</li>
+</ul>
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۲ (ساده‌سازی عبارت منطقی)</span>
+عبارت $\neg\big(p\to(q\wedge\neg r)\big)$ را ساده کنید.
+<br><b>حل:</b>
+<ol>
+<li>با قضیه ۱.۲: $p\to(q\wedge\neg r)\equiv\neg p\vee(q\wedge\neg r)$. پس عبارت برابر است با $\neg\big(\neg p\vee(q\wedge\neg r)\big)$.</li>
+<li>با دمورگان: $\neg(\neg p)\wedge\neg(q\wedge\neg r)\equiv p\wedge\neg(q\wedge\neg r)$.</li>
+<li>دوباره دمورگان: $\neg(q\wedge\neg r)\equiv\neg q\vee\neg\neg r\equiv\neg q\vee r$.</li>
+<li>در نتیجه: $p\wedge(\neg q\vee r)$.</li>
+</ol>
+پاسخ: $p\wedge(\neg q\vee r)$. توجه کنید که این عبارت با $\neg(p\to q)$ هم‌ارز نیست، پس در ساده‌سازی باید مراقب بود.
+</div>
+
+<h3>۱.۳ منطق محمولات و سورها</h3>
+<div class="box teach"><span class="bt">تدریس و آموزش</span>
+منطق گزاره‌ای نمی‌تواند بگوید «همه‌ی عددهای طبیعی بزرگ‌تر از ۱۰ نیستند» را به‌طور کامل توصیف کند؛ زیرا «همه» و «وجود دارد» را در خود ندارد. برای این کار از <b>محمول</b> و <b>سور</b> استفاده می‌کنیم.
+<p>محمول $P(x)$ جمله‌ای با متغیر است که با جایگذاری یک عضو از دامنه‌ی بحث به گزاره تبدیل می‌شود. مثلاً $P(x)$: «$x^2\ge0$» روی $\mathbb{R}$ برای هر $x$ درست است.</p>
+</div>
+
+<div class="box def"><span class="bt">تعریف ۱.۳ (سورها)</span>
+$\forall x\,P(x)$ (برای هر $x$، $P(x)$ درست است) و $\exists x\,P(x)$ (حداقل یک $x$ وجود دارد که $P(x)$ درست است).
+<br>ترتیب سورها مهم است: $\forall x\exists y\,P(x,y)$ یعنی برای هر $x$ یک $y$ (که ممکن است به $x$ وابسته باشد) وجود دارد؛ در حالی که $\exists y\forall x\,P(x,y)$ یعنی یک $y$ ثابت وجود دارد که برای همه‌ی $x$ کار می‌کند. این دو معنای متفاوت دارند.
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۴ (نقیض سورها)</span>
+$$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad \neg\exists x\,P(x)\equiv\forall x\,\neg P(x)$$
+<div class="box proof"><span class="bt">اثبات</span>
+$\forall x\,P(x)$ نادرست است یعنی حداقل یک $x$ هست که $P(x)$ در آن نادرست است، یعنی $\exists x\,\neg P(x)$ درست است. قانون دوم هم به همین شکل است: $\exists x\,P(x)$ نادرست یعنی هیچ $x$ ای $P$ را برآورده نمی‌کند، یعنی برای هر $x$، $\neg P(x)$ درست است.
+</div>
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۳</span>
+دامنه‌ی بحث را $\mathbb{R}$ بگیرید. درستی گزاره‌های زیر را تعیین کنید و نقیض گزاره‌ی سوم را بنویسید:
+<ol>
+<li>$\exists x\,(x>5)$</li>
+<li>$\forall x\,(x>5)$</li>
+<li>$\forall x\,\exists y\,(y>x)$</li>
+</ol>
+<b>حل:</b>
+<ol>
+<li>$x=6$ شرط را برآورده می‌کند، پس گزاره درست است.</li>
+<li>$x=0$ نقض است، پس گزاره نادرست است.</li>
+<li>برای هر $x$ می‌توان $y=x+1$ گرفت، پس گزاره درست است.</li>
+</ol>
+نقیض گزاره‌ی سوم، با قضیه ۱.۴ و دو بار اعمال آن:
+$$\neg\forall x\,\exists y\,(y>x)\equiv\exists x\,\forall y\,\neg(y>x)\equiv\exists x\,\forall y\,(y\le x).$$
+این یعنی «عددی حقیقی وجود دارد که از همه‌ی اعداد حقیقی بزرگ‌تر یا مساوی است»، که نادرست است. پس گزاره‌ی اصلی درست است؛ و این تطابق با بخش ۳ را نشان می‌دهد.
+</div>
+
+<h3>۱.۴ مجموعه‌ها</h3>
+<div class="box teach"><span class="bt">تدریس و آموزش</span>
+مجموعه گردآوری اشیای متمایز است. اگر $x$ عضو $A$ باشد می‌نویسیم $x\in A$. مجموعه‌ها را با نماد $\{\ \}$ یا با یک ویژگی تعریف می‌کنیم، مانند $A=\{x\in\mathbb{Z}: x^2<10\}$. مجموعه‌ی تهی $\varnothing$ هیچ عضوی ندارد.
+<p>کار با مجموعه‌ها را می‌توان با نمودار ون تصور کرد: هر مجموعه ناحیه‌ای از صفحه است و عملیات‌ها ناحیه‌های ترکیبی می‌سازند. اما اثبات دقیق باید با تعریف عضو انجام شود، نه با تصویر.</p>
+</div>
+
+<div class="box def"><span class="bt">تعریف ۱.۴ (اعمال مجموعه‌ای)</span>
+برای مجموعه‌های $A$ و $B$ در مجموعه‌ی مرجع $U$:
+<ul>
+<li>زیرمجموعه: $A\subseteq B$ یعنی هر عضو $A$ عضو $B$ است.</li>
+<li>اجتماع: $A\cup B=\{x: x\in A\text{ یا }x\in B\}$</li>
+<li>اشتراک: $A\cap B=\{x: x\in A\text{ و }x\in B\}$</li>
+<li>تفاضل: $A\setminus B=\{x: x\in A\text{ و }x\notin B\}$</li>
+<li>متمم: $A^c=U\setminus A$</li>
+<li>مجموعه توانی: $\mathcal{P}(A)=\{S: S\subseteq A\}$</li>
+<li>ضرب دکارتی: $A\times B=\{(a,b): a\in A,\ b\in B\}$</li>
+</ul>
+تساوی دو مجموعه یعنی $A\subseteq B$ و $B\subseteq A$.
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۵</span>
+برای هر دو مجموعه، $A\setminus B=A\cap B^c$.
+<div class="box proof"><span class="bt">اثبات</span>
+$x\in A\setminus B$ $\iff$ $x\in A$ و $x\notin B$ $\iff$ $x\in A$ و $x\in B^c$ $\iff$ $x\in A\cap B^c$.
+</div>
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۶ (توزیع‌پذیری اشتراک نسبت به اجتماع)</span>
+$$A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$$
+<div class="box proof"><span class="bt">اثبات (دو جهت)</span>
+<b>$\subseteq$:</b> فرض کنید $x\in A\cap(B\cup C)$. پس $x\in A$ و $x\in B\cup C$. اگر $x\in B$ آنگاه $x\in A\cap B$؛ اگر $x\in C$ آنگاه $x\in A\cap C$. در هر حال $x$ در اجتماع دو مجموعه است.
+<br><b>$\supseteq$:</b> فرض کنید $x\in(A\cap B)\cup(A\cap C)$. اگر $x\in A\cap B$ آنگاه $x\in A$ و $x\in B\subseteq B\cup C$؛ اگر $x\in A\cap C$ آنگاه $x\in A$ و $x\in C\subseteq B\cup C$. در هر دو حالت $x\in A\cap(B\cup C)$.
+<br>پس دو مجموعه برابرند.
+</div>
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۷ (دمورگان برای مجموعه‌ها)</span>
+$$(A\cup B)^c=A^c\cap B^c$$
+<div class="box proof"><span class="bt">اثبات</span>
+$x\in(A\cup B)^c\iff x\notin A\cup B\iff (x\notin A\text{ و }x\notin B)\iff x\in A^c\cap B^c$.
+</div>
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۴</span>
+فرض کنید $A=\{1,2,3\}$ و $B=\{a,b\}$. مطلوب است $|\mathcal{P}(A)|$ و $|A\times B|$.
+<br><b>حل:</b>
+<ul>
+<li>زیرمجموعه‌های $A$ عبارت‌اند از: $\varnothing,\{1\},\{2\},\{3\},\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}$. پس $|\mathcal{P}(A)|=8=2^3$.</li>
+<li>هر عضو $A\times B$ زوج مرتب $(a,b)$ با $a\in A$ و $b\in B$ است؛ برای هر یک از ۳ انتخاب $a$، ۲ انتخاب $b$ داریم. پس $|A\times B|=3\cdot2=6$.</li>
+</ul>
+</div>
+
+<div class="box note"><span class="bt">دام رایج</span>
+$A\subseteq B$ با $A\in B$ یکی نیست. مثلاً $\{1\}\subseteq\{1,2\}$ درست است، اما $\{1\}\in\{1,2\}$ نادرست است. همچنین $\varnothing\subseteq A$ برای هر مجموعه‌ی $A$ درست است، ولی $\varnothing\in A$ لزوماً درست نیست.
+</div>
+
+<h3>۱.۵ روابط</h3>
+<div class="box def"><span class="bt">تعریف ۱.۵</span>
+رابطه‌ی $R$ از $A$ به $B$ زیرمجموعه‌ای از $A\times B$ است. اگر $A=B$ گوییم $R$ رابطه روی $A$ است و می‌نویسیم $aRb$ وقتی $(a,b)\in R$.
+<br>برای رابطه‌ی $R$ روی $A$:
+<ul>
+<li><b>بازتابی:</b> برای هر $a\in A$، $aRa$.</li>
+<li><b>متقارن:</b> اگر $aRb$ آنگاه $bRa$.</li>
+<li><b>پادمتقارن:</b> اگر $aRb$ و $bRa$ آنگاه $a=b$.</li>
+<li><b>متعدی:</b> اگر $aRb$ و $bRc$ آنگاه $aRc$.</li>
+</ul>
+<b>رابطه‌ی هم‌ارزی:</b> بازتابی، متقارن و متعدی. <b>رابطه‌ی ترتیب جزئی:</b> بازتابی، پادمتقارن و متعدی.
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۵</span>
+رابطه‌ی $aRb \iff a-b$ بر $3$ بخش‌پذیر است، روی $\mathbb{Z}$. نشان دهید هم‌ارزی است.
+<br><b>حل:</b>
+<ul>
+<li><b>بازتابی:</b> $a-a=0=3\cdot0$، پس $aRa$.</li>
+<li><b>متقارن:</b> اگر $3\mid a-b$ آنگاه $a-b=3k$ و $b-a=3(-k)$، پس $3\mid b-a$.</li>
+<li><b>متعدی:</b> اگر $a-b=3k$ و $b-c=3m$ آنگاه $a-c=3(k+m)$.</li>
+</ul>
+پس $R$ هم‌ارزی است. کلاس‌های هم‌ارزی آن $\{\dots,-3,0,3,\dots\}$، $\{\dots,-2,1,4,\dots\}$ و $\{\dots,-1,2,5,\dots\}$ هستند.
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۶</span>
+نشان دهید رابطه‌ی بخش‌پذیری $\mid$ روی مجموعه‌ی اعداد طبیعی ترتیب جزئی است.
+<br><b>حل:</b> بازتابی: $a\mid a$. متعدی: اگر $a\mid b$ و $b\mid c$ آنگاه $c=bk$ و $b=am$، پس $c=a(mk)$ و $a\mid c$. پادمتقارن: اگر $a\mid b$ و $b\mid a$ آنگاه $b=am$ و $a=bn$، پس $a=amn$. چون $a\ge1$، $mn=1$ و چون $m,n$ طبیعی‌اند، $m=n=1$ و $a=b$.
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۸ (کلاس‌های هم‌ارزی افراز مجموعه‌اند)</span>
+فرض کنید $R$ هم‌ارزی روی $A$ باشد و $[a]=\{x\in A: aRx\}$. آنگاه برای هر $a,b\in A$ یا $[a]=[b]$ یا $[a]\cap[b]=\varnothing$، و اجتماع همه‌ی کلاس‌ها کل $A$ است.
+<div class="box proof"><span class="bt">اثبات</span>
+فرض کنید $[a]\cap[b]\neq\varnothing$ و $c$ عضوی از آن باشد. پس $aRc$ و $bRc$. از $bRc$ و تقارن، $cRb$؛ با $aRc$ و تعدی، $aRb$.
+<br>حال $x\in[a]$ را در نظر بگیرید، یعنی $aRx$. از $bRa$ (تقارن $aRb$) و $aRx$ داریم $bRx$، پس $x\in[b]$. لذا $[a]\subseteq[b]$. با تقارن استدلال، $[b]\subseteq[a]$ و $[a]=[b]$.
+<br>اجتماع کلاس‌ها: هر $a\in A$ در $[a]$ است، زیرا $R$ بازتابی است.
+</div>
+</div>
+
+<h3>۱.۶ توابع</h3>
+<div class="box def"><span class="bt">تعریف ۱.۶</span>
+تابع $f:A\to B$ قاعده‌ای است که به هر $a\in A$ دقیقاً یک $f(a)\in B$ نسبت می‌دهد. $A$ دامنه، $B$ هم‌دامنه و $\{f(a):a\in A\}$ برد است.
+<ul>
+<li><b>یک‌به‌یک (تزریقی):</b> اگر $f(a_1)=f(a_2)$ آنگاه $a_1=a_2$.</li>
+<li><b>پوشا (پوشا یا سوروژکتیو):</b> برای هر $b\in B$ عضوی مانند $a$ هست که $f(a)=b$.</li>
+<li><b>دوسویی:</b> هم یک‌به‌یک و هم پوشا.</li>
+</ul>
+ترکیب: $(g\circ f)(x)=g(f(x))$.
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۷</span>
+ثابت کنید $f:\mathbb{R}\to\mathbb{R}$ با $f(x)=x^3$ دوسویی است.
+<br><b>حل:</b>
+<ul>
+<li><b>یک‌به‌یک:</b> فرض کنید $x^3=y^3$. آنگاه $x^3-y^3=(x-y)(x^2+xy+y^2)=0$. عامل دوم برابر است با $\left(x+\frac y2\right)^2+\frac34y^2$ که فقط وقتی صفر است که $x=y=0$. در هر دو حالت $x=y$.</li>
+<li><b>پوشا:</b> برای $b\in\mathbb{R}$ اگر $b\ge0$ قرار دهید $x=b^{1/3}$ و اگر $b<0$ قرار دهید $x=-(-b)^{1/3}$. در هر دو حالت $x^3=b$.</li>
+</ul>
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۸</span>
+تابع $g(x)=x^2$ را در نظر بگیرید. روی $\mathbb{R}\to\mathbb{R}$ یک‌به‌یک نیست، زیرا $g(1)=g(-1)$. پوشا هم نیست، زیرا برای $b=-1$ عددی حقیقی با $x^2=-1$ وجود ندارد. اما $g:[0,\infty)\to[0,\infty)$ دوسویی است.
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۹ (وجود تابع معکوس)</span>
+تابع $f:A\to B$ معکوس دارد (یعنی تابعی $g:B\to A$ با $g\circ f=\mathrm{id}_A$ و $f\circ g=\mathrm{id}_B$) اگر و تنها اگر $f$ دوسویی باشد.
+<div class="box proof"><span class="bt">اثبات</span>
+<b>(⇒)</b> یک‌به‌یک: اگر $f(a_1)=f(a_2)$ آنگاه $a_1=g(f(a_1))=g(f(a_2))=a_2$. پوشا: برای $b\in B$، $a=g(b)$ و $f(a)=f(g(b))=b$.
+<br><b>(⇐)</b> چون $f$ پوشاست، برای هر $b$ عضوی $a$ با $f(a)=b$ هست؛ چون $f$ یک‌به‌یک است، این $a$ یکتاست. تعریف $g(b)=a$ تابعی روی $B$ می‌دهد که $g\circ f=\mathrm{id}_A$ و $f\circ g=\mathrm{id}_B$ را برآورده می‌کند.
+</div>
+</div>
+
+<h3>۱.۷ روش‌های اثبات</h3>
+<div class="box teach"><span class="bt">تدریس و آموزش</span>
+اثبات زنجیره‌ای منطقی از فرض‌ها به حکم است. ابزارهای اصلی عبارت‌اند از: اثبات مستقیم، عکس نقیض، برهان خلف، مثال نقض و استقرا. انتخاب روش به ساختار حکم بستگی دارد: حکم‌های «اگر ... آنگاه» اغلب با عکس نقیض ساده‌تر می‌شوند، حکم‌های «نیست» و «غیرممکن است» با برهان خلف، و حکم‌های برای همه‌ی اعداد طبیعی با استقرا.
+</div>
+
+<h4>۱.۷.۱ اثبات مستقیم</h4>
+<div class="box thm"><span class="bt">قضیه ۱.۱۰</span>
+اگر $n$ فرد باشد آنگاه $n^2$ فرد است.
+<div class="box proof"><span class="bt">اثبات</span>
+$n$ فرد است، پس $n=2k+1$ برای عددی صحیح $k$. آنگاه $n^2=4k^2+4k+1=2(2k^2+2k)+1$. چون $2k^2+2k$ صحیح است، $n^2$ فرد است.
+</div>
+</div>
+
+<h4>۱.۷.۲ عکس نقیض</h4>
+<div class="box proof"><span class="bt">نتیجه از قضیه ۱.۱۰</span>
+اگر $n^2$ زوج باشد آنگاه $n$ زوج است. زیرا عکس نقیض این حکم «اگر $n$ فرد باشد آنگاه $n^2$ فرد است» است که در قضیه ۱.۱۰ ثابت شد.
+</div>
+
+<h4>۱.۷.۳ برهان خلف</h4>
+<div class="box thm"><span class="bt">قضیه ۱.۱۱</span>
+$\sqrt2$ گنگ است.
+<div class="box proof"><span class="bt">اثبات</span>
+فرض خلف: $\sqrt2=\dfrac pq$ که $p,q$ صحیح، $q\ne0$ و کسر به صورت ساده‌شده (نسبت‌ناپذیر) است. با توان دو: $p^2=2q^2$. پس $p^2$ زوج است و بنابراین $p$ زوج است (نتیجه‌ی بالا)، یعنی $p=2k$. آنگاه $4k^2=2q^2$ و $q^2=2k^2$، پس $q$ هم زوج است. اما $p,q$ هر دو زوج‌اند و این با نسبت‌ناپذیر بودن کسر تناقض دارد. پس فرض خلف نادرست است و $\sqrt2$ گنگ است.
+</div>
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۱۲ (بی‌نهایت بودن اعداد اول، اقلیدس)</span>
+تعداد اعداد اول نامتناهی است.
+<div class="box proof"><span class="bt">اثبات</span>
+فرض کنید فقط اعداد اول $p_1,\dots,p_n$ وجود داشته باشند. عدد $N=p_1p_2\cdots p_n+1$ را در نظر بگیرید. $N\ge2$ است، پس (طبق قضیه ۱.۱۳ در ادامه) یک مقسوم‌علیه اول $p$ دارد. این $p$ باید یکی از $p_i$ ها باشد. اما آنگاه $p$ هم $N$ و هم $p_1\cdots p_n$ را می‌شمارد، پس $p\mid 1$، که ممکن نیست. تناقض؛ پس اعداد اول نامتناهی‌اند.
+</div>
+</div>
+
+<h4>۱.۷.۴ مثال نقض</h4>
+<div class="box ex"><span class="bt">مثال ۱.۹</span>
+حکم «برای هر عدد طبیعی $n$، عدد $n^2+n+41$ اول است» را رد کنید.
+<br><b>حل:</b> برای $n=41$: $41^2+41+41=41\cdot 41+82=41(41+2)=41\cdot43=1763$ که مرکب است. یک مثال نقض کافی است.
+</div>
+
+<h4>۱.۷.۵ استقرای ریاضی</h4>
+<div class="box def"><span class="bt">اصل استقرای ریاضی</span>
+فرض کنید $P(n)$ گزاره‌ای برای $n\ge n_0$ باشد. اگر (۱) $P(n_0)$ درست باشد و (۲) برای هر $k\ge n_0$، از $P(k)$ نتیجه شود $P(k+1)$، آنگاه $P(n)$ برای همه‌ی $n\ge n_0$ درست است.
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۱۰</span>
+ثابت کنید $1+2+\cdots+n=\dfrac{n(n+1)}2$ برای هر $n\ge1$.
+<br><b>حل:</b>
+<ol>
+<li><b>پایه:</b> $n=1$: طرف چپ $1$، طرف راست $\frac{1\cdot2}{2}=1$. برابرند.</li>
+<li><b>گام:</b> فرض کنید برای $k$ برقرار باشد: $1+\cdots+k=\frac{k(k+1)}2$. آنگاه
+$$1+\cdots+k+(k+1)=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2.$$
+این همان حکم برای $k+1$ است.</li>
+</ol>
+پس حکم برای همه‌ی $n\ge1$ برقرار است.
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۱۱ (بخش‌پذیری)</span>
+ثابت کنید $4^n-1$ بر $3$ بخش‌پذیر است.
+<br><b>حل:</b> پایه: $n=1$، $4-1=3$. گام: $4^{k+1}-1=4(4^k-1)+3$. چون $3\mid 4^k-1$ (فرض) و $3\mid 3$، پس $3\mid 4^{k+1}-1$.
+</div>
+
+<div class="box ex"><span class="bt">مثال ۱.۱۲ (نامساوی برنولی)</span>
+برای $x\ge-1$ و $n\ge0$: $(1+x)^n\ge1+nx$.
+<br><b>حل:</b> پایه $n=0$: $1\ge1$. گام: فرض $(1+x)^k\ge1+kx$. چون $1+x\ge0$، می‌توانیم دو طرف را در $1+x$ ضرب کنیم و جهت نامساوی حفظ می‌شود:
+$$(1+x)^{k+1}\ge(1+kx)(1+x)=1+(k+1)x+kx^2\ge1+(k+1)x,$$
+زیرا $kx^2\ge0$.
+</div>
+
+<h4>۱.۷.۶ استقرای قوی</h4>
+<div class="box def"><span class="bt">اصل استقرای قوی</span>
+اگر $P(n_0)$ درست باشد و از درستی $P(m)$ برای همه‌ی $m$ با $n_0\le m\le k$ نتیجه شود $P(k+1)$، آنگاه $P(n)$ برای همه‌ی $n\ge n_0$ درست است. این روش برای حکم‌هایی مناسب است که به چند مقدار قبلی وابسته‌اند.
+</div>
+
+<div class="box thm"><span class="bt">قضیه ۱.۱۳</span>
+هر عدد صحیح $n\ge2$ حاصل‌ضرب اعداد اول است (یا خودش اول است).
+<div class="box proof"><span class="bt">اثبات (استقرای قوی)</span>
+پایه: $n=2$ اول است. گام: فرض کنید همه‌ی اعداد $m$ با $2\le m\le k$ حاصل‌ضرب اعداد اول باشند و $n=k+1$. اگر $n$ اول باشد تمام است. در غیر این صورت $n=ab$ که $1<a,b<n$. طبق فرض، $a$ و $b$ هر دو حاصل‌ضرب اعداد اول‌اند؛ پس $n$ هم حاصل‌ضرب اعداد اول است.
+</div>
+</div>
+
+<div class="box note"><span class="bt">نکته امتحانی</span>
+در استقرا حتماً پایه را بنویسید. بسیاری از «اثبات»‌های غلط، گام را درست نوشته‌اند اما پایه را حذف کرده‌اند. مثلاً «هر عدد طبیعی برابر با $n+1$ است» گام استقرا را برآورده می‌کند اما پایه ندارد و نادرست است.
+</div>
+
+<h3>۱.۸ کاربرد در علوم کامپیوتر و هوش مصنوعی</h3>
+<div class="box cs"><span class="bt">ارتباط با علوم کامپیوتر</span>
+<ul>
+<li><b>مدارهای منطقی:</b> هر مدار دیجیتال یک عبارت بولی است. قوانین دمورگان و توزیع‌پذیری برای ساده‌سازی مدار و کاهش تعداد گیت‌ها به کار می‌روند. مثلاً نقیض $a\wedge b$ با $\neg a\vee\neg b$ پیاده‌سازی می‌شود.</li>
+<li><b>شرط‌ها در برنامه‌نویسی:</b> در کد <code>if not (a and b)</code> با <code>if (not a) or (not b)</code> یکسان است. این دقیقاً قضیه‌ی ۱.۱ است.</li>
+<li><b>پرس‌وجوهای پایگاه داده:</b> در SQL، شرط «هیچ سفارشی ندارد» با <code>NOT EXISTS</code> بیان می‌شود و معادل $\neg\exists$ است؛ طبق قضیه ۱.۴ معادل «برای همه، سفارشی نیست».</li>
+<li><b>ناوردا در حلقه‌ها:</b> برای اثبات درستی یک حلقه، یک «ناوردا» (گزاره‌ای که در هر تکرار درست می‌ماند) پیدا می‌کنیم و با استقرا ثابت می‌کنیم. مثلاً برای الگوریتم زیر:
+<pre>s = 0
+for i in range(n):
+    s = s + a[i]</pre>
+ناوردا: «پس از $i$ تکرار، $s=a_0+\cdots+a_{i-1}$». پایه: قبل از حلقه $s=0$ و جمع تهی است. گام: با افزودن $a_i$ به $s$، مقدار برابر $a_0+\cdots+a_i$ می‌شود. پس در پایان $s=a_0+\cdots+a_{n-1}$.</li>
+<li><b>تابع هش و برخورد:</b> اگر تعداد کلیدها بیشتر از تعداد خانه‌ها باشد، حداقل دو کلید در یک خانه قرار می‌گیرند (اصل لانه‌کبوتری). این مفهوم در تحلیل جداول هش و تابع‌های هش رمزنگاری کاربرد دارد.</li>
+</ul>
+</div>
+
+<h3>۱.۹ جمع‌بندی فصل و فرمول‌نامه</h3>
+<div class="box teach"><span class="bt">جمع‌بندی</span>
+<p>در این فصل یاد گرفتیم گزاره‌ها و عملگرهای منطقی را با جدول ارزش بسنجیم، هم‌ارزی‌ها را ثابت کنیم، با سورها کار کنیم، مجموعه‌ها و روابط هم‌ارزی و ترتیب را بشناسیم، توابع یک‌به‌یک، پوشا و دوسویی را تشخیص دهیم و با روش‌های اثبات، حکم‌های ریاضی را ثابت یا رد کنیم.</p>
+<p>این مفاهیم در فصل‌های بعدی پایه‌ی تعریف حد (سورهای ε-δ)، اثبات قضیه‌های جبر خطی (فضاهای برداری و نگاشت‌های خطی)، ریاضیات گسسته (شمارش و گراف) و احتمال (مجموعه‌ی پیشامدها) به کار می‌روند.</p>
+</div>
+
+<div class="box def formula-sheet"><span class="bt">فرمول‌نامه فصل ۱</span>
+<ul>
+<li>$p\to q\equiv\neg p\vee q\equiv\neg q\to\neg p$</li>
+<li>$\neg(p\to q)\equiv p\wedge\neg q$</li>
+<li>$\neg(p\wedge q)\equiv\neg p\vee\neg q$ و $\neg(p\vee q)\equiv\neg p\wedge\neg q$</li>
+<li>$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x)$ و $\neg\exists x\,P(x)\equiv\forall x\,\neg P(x)$</li>
+<li>$A\setminus B=A\cap B^c$ و $(A\cup B)^c=A^c\cap B^c$</li>
+<li>$|\mathcal P(A)|=2^{|A|}$ و $|A\times B|=|A|\cdot|B|$</li>
+<li>رابطه‌ی هم‌ارزی: بازتابی + متقارن + متعدی؛ ترتیب جزئی: بازتابی + پادمتقارن + متعدی</li>
+<li>$f$ دوسویی $\iff$ وارون دارد</li>
+<li>استقرا: پایه + گام؛ استقرای قوی: پایه + (همه‌ی مقادیر قبلی درست ⇒ مقدار بعدی درست)</li>
+</ul>
+</div>
+
+<h3>۱.۱۰ تمرین‌ها</h3>
+<div class="box teach"><span class="bt">راهنمای سطوح</span>
+سطح ۱: پایه و مفهومی. سطح ۲: متوسط. سطح ۳: پیشرفته‌ی دانشگاهی. سطح ۴: ترکیبی و چالشی. سطح ۵: ویژه‌ی آزمون کارشناسی ارشد. پاسخ‌های کامل این تمرین‌ها در بخش بعد آمده‌اند.
+</div>
+
+<h4>سطح ۱: پایه و مفهومی</h4>
+<div class="box prob"><span class="bt">تمرین ۱.۱</span>
+با جدول ارزش نشان دهید $p\to q\equiv\neg q\to\neg p$.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۲</span>
+نقیض گزاره‌ی «برای هر عدد طبیعی $n$، $n+1>n$» را به زبان نمادین و به زبان فارسی بنویسید.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۳</span>
+$A=\{1,2,3,4\}$ و $B=\{3,4,5\}$ را در نظر بگیرید. مجموعه‌های $A\cup B$، $A\cap B$، $A\setminus B$ و عدد $|\mathcal P(A\cap B)|$ را بیابید.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۴</span>
+رابطه‌ی $R=\{(1,1),(2,2),(1,2)\}$ روی $\{1,2\}$ را بررسی کنید: آیا بازتابی است؟ آیا متقارن است؟
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۵</span>
+نشان دهید $f:\mathbb R\to\mathbb R$ با $f(x)=2x+1$ دوسویی است و معکوسش را بیابید.
+</div>
+
+<h4>سطح ۲: متوسط</h4>
+<div class="box prob"><span class="bt">تمرین ۱.۶</span>
+با استدلال عنصری نشان دهید $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۷</span>
+با جدول ارزش نشان دهید $\neg(p\to q)\equiv p\wedge\neg q$.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۸</span>
+درستی گزاره‌های $\forall x\in\mathbb R\ \exists y\in\mathbb R\ (x+y=0)$ و $\exists y\in\mathbb R\ \forall x\in\mathbb R\ (x+y=0)$ را بررسی کنید.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۹</span>
+ثابت کنید $n^2+n$ برای هر عدد طبیعی $n$ زوج است.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۱۰</span>
+با استقرا ثابت کنید $1\cdot2+2\cdot3+\cdots+n(n+1)=\dfrac{n(n+1)(n+2)}3$.
+</div>
+
+<h4>سطح ۳: پیشرفته‌ی دانشگاهی</h4>
+<div class="box prob"><span class="bt">تمرین ۱.۱۱</span>
+ثابت کنید اگر $A\subseteq B$ آنگاه $\mathcal P(A)\subseteq\mathcal P(B)$.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۱۲</span>
+اگر $f:A\to B$ و $g:B\to C$ هر دو یک‌به‌یک باشند، ثابت کنید $g\circ f$ یک‌به‌یک است.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۱۳</span>
+ثابت کنید به ازای هر عدد طبیعی $n\ge1$، عدد $n^3-n$ بر $6$ بخش‌پذیر است.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۱۴</span>
+ثابت کنید هیچ عدد گویایی $r$ وجود ندارد که $r^2=3$.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۱۵</span>
+ثابت کنید مجموع $n$ عدد فرد نخست (از ابتدای اعداد فرد) برابر $n^2$ است.
+</div>
+
+<h4>سطح ۴: ترکیبی و چالشی</h4>
+<div class="box prob"><span class="bt">تمرین ۱.۱۶</span>
+نشان دهید رابطه‌ی $aRb\iff 4\mid(a-b)$ روی $\mathbb Z$ هم‌ارزی است و کلاس‌های هم‌ارزی آن را بنویسید.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۱۷</span>
+فرض کنید $f:A\to B$ معکوس چپ $g:B\to A$ با $g\circ f=\mathrm{id}_A$ داشته باشد. ثابت کنید $f$ یک‌به‌یک است. همچنین اگر $h:B\to A$ با $f\circ h=\mathrm{id}_B$ موجود باشد، ثابت کنید $f$ پوشاست.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۱۸</span>
+با توجه به اصل لانه‌کبوتری ثابت کنید از میان هر ۵ عدد صحیح، حداقل دو عدد وجود دارند که تفاضلشان بر ۴ بخش‌پذیر است.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۱۹</span>
+ثابت کنید $1^3+2^3+\cdots+n^3=\left(\dfrac{n(n+1)}2\right)^2$.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۲۰</span>
+ثابت کنید $A\setminus(A\setminus B)=A\cap B$.
+</div>
+
+<h4>سطح ۵: ویژه‌ی آزمون کارشناسی ارشد</h4>
+<div class="box prob"><span class="bt">تمرین ۱.۲۱</span>
+ثابت کنید ترکیب دو تابع پوشا، پوشاست. سپس نشان دهید برای مجموعه‌های متناهی، تابع $f:A\to B$ پوشاست اگر و تنها اگر معکوس راست داشته باشد.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۲۲</span>
+تعداد رابطه‌های هم‌ارزی روی مجموعه‌ی $\{1,2,3\}$ را بیابید و نشان دهید با تعداد افرازهای این مجموعه برابر است.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۲۳</span>
+با استقرای قوی ثابت کنید دنباله‌ی فیبوناچی با $F_1=F_2=1$ و $F_{n+1}=F_n+F_{n-1}$ در نابرابری $F_n\le2^n$ برای $n\ge1$ صدق می‌کند.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۲۴</span>
+با قضیه‌ی دوجمله‌ای ثابت کنید $\displaystyle\sum_{k=0}^{n}\binom nk=2^n$.
+</div>
+<div class="box prob"><span class="bt">تمرین ۱.۲۵</span>
+نشان دهید با عملگر «نیوند» $p\uparrow q:=\neg(p\wedge q)$ می‌توان $\neg$ و $\wedge$ را ساخت. این موضوع برای طراحی مدارهای دیجیتال چه اهمیتی دارد؟
+</div>
+
+<h3>۱.۱۱ پاسخ تشریحی تمرین‌ها</h3>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱</span>
+جدول ارزش برای $p,q$ را می‌سازیم:
+<table>
+<tr><th>$p$</th><th>$q$</th><th>$p\to q$</th><th>$\neg q$</th><th>$\neg p$</th><th>$\neg q\to\neg p$</th></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+</table>
+ستون‌های $p\to q$ و $\neg q\to\neg p$ یکسان‌اند، پس هم‌ارزند.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۲</span>
+نماد: $\forall n\in\mathbb N\ (n+1>n)$. نقیض: $\exists n\in\mathbb N\ (n+1\le n)$. به فارسی: «عدد طبیعی‌ای وجود دارد که یک واحد از خودش بزرگ‌تر نیست». این نقیض نادرست است، پس گزاره‌ی اصلی درست است.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۳</span>
+$A\cup B=\{1,2,3,4,5\}$. $A\cap B=\{3,4\}$. $A\setminus B=\{1,2\}$. چون $|A\cap B|=2$، پس $|\mathcal P(A\cap B)|=2^2=4$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۴</span>
+بازتابی: باید $(1,1)$ و $(2,2)$ در $R$ باشند. هر دو هستند، پس بازتابی است.
+<br>متقارن: $(1,2)\in R$ اما $(2,1)\notin R$. پس متقارن نیست.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۵</span>
+یک‌به‌یک: $2x+1=2y+1$ نتیجه می‌دهد $x=y$.
+<br>پوشا: برای $b\in\mathbb R$، $x=\dfrac{b-1}2$ داریم $f(x)=b$.
+<br>معکوس: $f^{-1}(y)=\dfrac{y-1}{2}$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۶</span>
+$x\in A\setminus(B\cup C)\iff x\in A\text{ و }x\notin B\cup C\iff x\in A\text{ و }x\notin B\text{ و }x\notin C\iff (x\in A\setminus B)\text{ و }(x\in A\setminus C)\iff x\in(A\setminus B)\cap(A\setminus C)$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۷</span>
+<table>
+<tr><th>$p$</th><th>$q$</th><th>$p\to q$</th><th>$\neg(p\to q)$</th><th>$\neg q$</th><th>$p\wedge\neg q$</th></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+</table>
+ستون‌های سوم و ششم یکسان‌اند.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۸</span>
+گزاره‌ی اول درست است: برای هر $x$، $y=-x$ شرط را برآورده می‌کند.
+<br>گزاره‌ی دوم نادرست است: اگر $y$ ثابت باشد، $x=1-y$ را بگیرید؛ آنگاه $x+y=1\ne0$.
+<br>این مثال نشان می‌دهد ترتیب سورها چقدر مهم است.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۹</span>
+$n^2+n=n(n+1)$ حاصل‌ضرب دو عدد متوالی است. از میان $n$ و $n+1$ یکی زوج است، پس حاصل‌ضرب زوج است.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۰</span>
+پایه $n=1$: چپ $1\cdot2=2$، راست $\frac{1\cdot2\cdot3}3=2$.
+<br>گام: فرض کنید برای $k$ درست باشد. آنگاه
+$$\frac{k(k+1)(k+2)}3+(k+1)(k+2)=(k+1)(k+2)\left(\frac k3+1\right)=\frac{(k+1)(k+2)(k+3)}3.$$
+این همان حکم برای $k+1$ است.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۱</span>
+فرض کنید $X\in\mathcal P(A)$. یعنی $X\subseteq A$. چون $A\subseteq B$، داریم $X\subseteq B$، پس $X\in\mathcal P(B)$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۲</span>
+اگر $(g\circ f)(a_1)=(g\circ f)(a_2)$ آنگاه $g(f(a_1))=g(f(a_2))$. چون $g$ یک‌به‌یک است، $f(a_1)=f(a_2)$. چون $f$ یک‌به‌یک است، $a_1=a_2$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۳</span>
+$n^3-n=(n-1)n(n+1)$ حاصل‌ضرب سه عدد صحیح متوالی است. از میان سه عدد متوالی یکی بر ۳ بخش‌پذیر است، پس $3\mid n^3-n$. همچنین از میان $n-1$ و $n$ یا $n+1$ یکی زوج است، پس $2\mid n^3-n$. چون $\gcd(2,3)=1$، داریم $6\mid n^3-n$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۴</span>
+فرض خلف: $r=\dfrac pq$ به صورت ساده‌شده و $r^2=3$. آنگاه $p^2=3q^2$، پس $3\mid p^2$ و چون ۳ اول است، $3\mid p$. $p=3k$ و $9k^2=3q^2$ یعنی $q^2=3k^2$، پس $3\mid q$. اما $3$ هم $p$ و هم $q$ را می‌شمارد و کسر ساده‌شده نیست. تناقض.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۵</span>
+پایه: $n=1$، اولین عدد فرد $1=1^2$.
+<br>گام: مجموع $n$ عدد فرد اول $n^2$ است و عدد فرد بعدی $2n+1$ است. پس $n^2+(2n+1)=(n+1)^2$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۶</span>
+بازتابی: $4\mid 0$. متقارن: $4\mid a-b\Rightarrow 4\mid b-a$. متعدی: $4\mid a-b$ و $4\mid b-c$ نتیجه می‌دهد $4\mid a-c$. پس هم‌ارزی است.
+<br>کلاس‌ها: $[0]=\{4k\}$، $[1]=\{4k+1\}$، $[2]=\{4k+2\}$، $[3]=\{4k+3\}$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۷</span>
+یک‌به‌یک: اگر $f(a_1)=f(a_2)$ آنگاه $a_1=g(f(a_1))=g(f(a_2))=a_2$.
+<br>پوشا: برای $b\in B$، $a=h(b)$ داریم $f(a)=f(h(b))=b$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۸</span>
+باقی‌مانده‌ی تقسیم هر عدد بر ۴ یکی از $\{0,1,2,3\}$ است. پنج عدد داریم و چهار باقی‌مانده؛ طبق اصل لانه‌کبوتری دو عدد باقی‌مانده‌ی یکسان دارند. تفاضل آن‌ها بر ۴ بخش‌پذیر است.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۱۹</span>
+پایه: $n=1$: $1=\left(\frac{1\cdot2}2\right)^2=1$.
+<br>گام: $\left(\frac{n(n+1)}2\right)^2+(n+1)^3=(n+1)^2\left(\frac{n^2}4+n+1\right)=(n+1)^2\frac{(n+2)^2}4=\left(\frac{(n+1)(n+2)}2\right)^2$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۲۰</span>
+$x\in A\setminus(A\setminus B)\iff x\in A\text{ و }x\notin(A\setminus B)\iff x\in A\text{ و نه (}x\in A\text{ و }x\notin B)$. چون $x\in A$، این یعنی $x\in B$. پس $x\in A\cap B$. برعکس هم به همین ترتیب درست است.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۲۱</span>
+فرض کنید $f:A\to B$ و $g:B\to C$ پوشا باشند. برای $c\in C$ عضوی $b\in B$ با $g(b)=c$ هست، و عضوی $a\in A$ با $f(a)=b$. پس $(g\circ f)(a)=c$.
+<br>برای متناهی‌ها: اگر $f$ پوشا باشد، برای هر $b$ یک پیش‌تصویر انتخاب می‌کنیم و $h(b)$ را همین قرار می‌دهیم؛ آنگاه $f\circ h=\mathrm{id}_B$. برعکس، از معکوس راست نتیجه می‌شود که $f$ پوشاست (تمرین ۱.۱۷). در مجموعه‌های نامتناهی انتخاب این پیش‌تصویرها به اصل انتخاب نیاز دارد.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۲۲</span>
+هر رابطه‌ی هم‌ارزی با یک افراز متناظر است و برعکس (قضیه ۱.۸). افرازهای $\{1,2,3\}$:
+<ul>
+<li>$\{\{1\},\{2\},\{3\}\}$</li>
+<li>$\{\{1,2\},\{3\}\}$</li>
+<li>$\{\{1,3\},\{2\}\}$</li>
+<li>$\{\{2,3\},\{1\}\}$</li>
+<li>$\{\{1,2,3\}\}$</li>
+</ul>
+پس ۵ رابطه‌ی هم‌ارزی داریم. (این عدد، عدد بل $B_3=5$ است.)
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۲۳</span>
+پایه: $F_1=1\le2$ و $F_2=1\le4$.
+<br>گام: فرض کنید $F_m\le2^m$ برای همه‌ی $m\le n$ با $n\ge2$. آنگاه
+$$F_{n+1}=F_n+F_{n-1}\le2^n+2^{n-1}<2^n+2^n=2^{n+1}.$$
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۲۴</span>
+قضیه‌ی دوجمله‌ای: $(a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k$. با $a=b=1$ داریم $2^n=(1+1)^n=\sum_{k=0}^n\binom nk$.
+</div>
+
+<div class="box sol"><span class="bt">پاسخ ۱.۲۵</span>
+$\neg p=p\uparrow p$ زیرا $p\uparrow p=\neg(p\wedge p)=\neg p$.
+<br>$p\wedge q=(p\uparrow q)\uparrow(p\uparrow q)$ زیرا $(p\uparrow q)\uparrow(p\uparrow q)=\neg\neg(p\wedge q)=p\wedge q$.
+<br>چون $\neg$ و $\wedge$ با $\uparrow$ ساخته می‌شوند و هر عبارت بولی از این دو ساخته می‌شود، $\uparrow$ به‌تنهایی کافی است. در عمل، مدارهای دیجیتال بیشتر با گیت NAND ساخته می‌شوند، زیرا یک نوع گیت برای همه‌ی مدار کافی است و هزینه‌ی تولید را کاهش می‌دهد.
+</div>
+
+</section>
